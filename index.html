@@ -16,13 +16,20 @@
     .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.01em; color:var(--ink); text-decoration:none; white-space:nowrap; }
     .brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--green-dark); color:#fff; font-size:14px; }
     .toplinks { display:flex; gap:24px; color:var(--muted); font-size:14px; } .toplinks a { color:inherit; text-decoration:none; } .toplinks a:hover { color:var(--green-dark); }
-    .hero-wrap { background:var(--green-dark); color:#fff; }
+    .hero-wrap { position:relative; overflow:hidden; background:linear-gradient(118deg,#103e36 0%,#145746 58%,#1c6652 100%); color:#fff; }
+    .hero-wrap::after { content:""; position:absolute; width:520px; height:520px; right:-170px; top:-240px; border:1px solid rgba(215,239,180,.16); border-radius:50%; box-shadow:0 0 0 46px rgba(215,239,180,.035),0 0 0 92px rgba(215,239,180,.025); pointer-events:none; }
     .hero { max-width:1440px; margin:auto; padding:68px 36px 58px; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(270px,.65fr); align-items:end; gap:64px; }
     .kicker { display:flex; align-items:center; gap:10px; color:#cce7d5; font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
     .kicker::before { content:""; width:24px; height:2px; background:var(--accent); }
     h1 { margin:20px 0 18px; max-width:800px; font-family:"Noto Serif SC","Songti SC",serif; font-size:clamp(38px,5vw,66px); line-height:1.2; letter-spacing:-.035em; text-wrap:balance; }
     .hero-copy { max-width:730px; margin:0; color:#e2ece9; font-size:18px; line-height:1.8; }
-    .hero-side { padding:24px 26px; border:1px solid rgba(255,255,255,.22); border-radius:16px; background:rgba(255,255,255,.07); }
+    .hero-side { position:relative; z-index:1; padding:24px 26px; border:1px solid rgba(255,255,255,.22); border-radius:16px; background:rgba(255,255,255,.07); backdrop-filter:blur(8px); }
+    .evidence-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:17px; padding-top:15px; border-top:1px solid rgba(255,255,255,.2); }
+    .evidence-steps span { position:relative; color:#dcebe4; font-size:12px; }
+    .evidence-steps span+span { padding-left:16px; }
+    .evidence-steps span+span::before { content:""; position:absolute; left:0; top:9px; width:8px; height:1px; background:#b4d899; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .hero-tags span { padding:5px 10px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#e2ece9; font-size:12px; }
     .hero-side strong { display:block; color:var(--accent); font-size:15px; margin-bottom:8px; } .hero-side p { margin:0; color:#e2ece9; font-size:14px; }
     .stats { display:flex; gap:30px; margin-top:22px; } .stat strong { display:block; font-size:26px; line-height:1.2; } .stat span { color:#c7d9d4; font-size:13px; }
     .main-layout { max-width:1440px; margin:0 auto; padding:56px 36px 88px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:56px; }
@@ -36,7 +43,9 @@
     .overline { color:var(--green); font-size:12px; font-weight:750; letter-spacing:.11em; }
     h2 { margin:8px 0 18px; font-family:"Noto Serif SC","Songti SC",serif; font-size:clamp(25px,3vw,36px); line-height:1.35; }
     .finding-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .finding { min-height:155px; padding:20px 19px; border:1px solid var(--line); border-radius:14px; background:var(--white); }
+    .finding { position:relative; min-height:180px; padding:22px 20px 20px; border:1px solid var(--line); border-radius:14px; background:var(--white); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .finding:hover { transform:translateY(-3px); border-color:#9ebdb1; box-shadow:var(--shadow); }
+    .finding::before { content:""; position:absolute; left:0; top:20px; bottom:20px; width:3px; border-radius:3px; background:#a8cc84; }
     .finding-number { display:block; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.1em; }
     .finding h3 { margin:10px 0 7px; font-size:16px; line-height:1.45; } .finding p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
     .finding>a { display:inline-block; margin-top:12px; font-size:13px; font-weight:700; }
@@ -65,7 +74,7 @@
     @media(max-width:1000px) { .main-layout { grid-template-columns:210px minmax(0,1fr); gap:32px; } .finding-grid { grid-template-columns:1fr; } .finding { min-height:auto; } }
     @media(max-width:720px) {
       .topbar { padding:0 20px; min-height:60px; gap:10px; } .toplinks { gap:12px; font-size:13px; white-space:nowrap; }
-      .hero { padding:48px 20px 38px; grid-template-columns:1fr; gap:26px; } h1 { font-size:42px; } .hero-copy { font-size:16px; } .hero-side { padding:19px; }
+      .hero { padding:48px 20px 38px; grid-template-columns:1fr; gap:26px; } h1 { font-size:42px; } .hero-copy { font-size:16px; } .hero-side { padding:19px; } .evidence-steps span+span { padding-left:10px; } .hero-tags { gap:6px; }
       .main-layout { display:block; padding:38px 20px 64px; } .sidebar { position:static; margin-bottom:38px; }
       .category-nav { display:flex; overflow-x:auto; padding:2px 0 9px; gap:6px; }
       .category-link { flex:0 0 auto; width:auto; min-height:38px; border:1px solid var(--line); background:#fff; } .category-link span:first-child { white-space:nowrap; }
@@ -82,11 +91,12 @@
   </div></header>
   <div class="hero-wrap"><section class="hero">
     <div><div class="kicker">AI Native · Law &amp; Governance</div>
-      <h1>AI Native 需要什么样的法律？</h1>
-      <p class="hero-copy">Satya 研究 AI 以自身身份行动时，现有法律能够处理什么、还缺少什么。这里把法律原文、判例、实施研究和 AI 研究按真实问题整理，并标出证据能说明什么、仍不能说明什么，以及对 Satya 的启发。</p>
+      <h1>AI Native，现有法律能处理到哪一步？</h1>
+      <p class="hero-copy">围绕 AI 以自身身份行动这件事，Satya 按真实法律问题整理立法文本、判例、实施研究和 AI 研究，逐项核对现有规则保护了什么、责任怎样确定，还有哪些问题没有答案。</p>
+      <div class="hero-tags" aria-label="研究材料类型"><span>立法文本</span><span>判例</span><span>实施研究</span><span>AI 研究</span></div>
       <div class="stats" aria-label="研究规模"><div class="stat"><strong>21</strong><span>个研究问题</span></div><div class="stat"><strong>13</strong><span>个研究领域</span></div><div class="stat"><strong>112</strong><span>个原文入口</span></div></div>
     </div>
-    <aside class="hero-side"><strong>阅读时先分清三件事</strong><p>已经生效的法律、仍在审议的提案、以及实际执行后的结果，各自能证明的内容不同。每个问题都把研究结论、证据边界和对 Satya 的启发分开呈现。</p></aside>
+    <aside class="hero-side"><strong>每个问题都沿着证据往下查</strong><p>从规则写了什么，到它怎样执行，再看实际解决了什么、留下什么缺口。</p><div class="evidence-steps"><span>规则文本</span><span>实施过程</span><span>真实结果</span></div></aside>
   </section></div>
   <main class="main-layout">
     <aside class="sidebar" aria-label="研究领域"><p class="sidebar-label">按领域浏览</p>
